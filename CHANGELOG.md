@@ -1,3 +1,10 @@
+## 18.0.0-next.1 (2026-10-29)
+
+### Features
+* **Report on-demand**: new `O_REPORT_ON_DEMAND_SERVICE` injection token to replace the service used to generate the reports on demand (`OReportService` or `JSONAPIReportService`).
+* **Report store**: new `O_REPORT_STORE_SERVICE` injection token to replace the report store service (`OReportStoreService` or `JSONAPIReportStoreService`).
+* `JSONAPIReportService` and `JSONAPIReportStoreService` are now exported from the public API so they can be extended.
+
 ## 18.0.0-next.0 (2026-05-05)
 > [!NOTE]
 > This version requires `ontimize-web-ngx` version `18.0.0-next.0` or higher and `Angular` version `18.2.0` or higher.
