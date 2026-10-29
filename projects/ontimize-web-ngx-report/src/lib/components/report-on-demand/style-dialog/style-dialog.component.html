@@ -10,6 +10,7 @@
                [ngModelOptions]="{standalone: true}">
       </mat-form-field>
       <mat-form-field subscriptSizing='dynamic' class="o-flex-fill">
+        <mat-label>{{ 'COLUMN_WIDTH' | oTranslate }}</mat-label>
         <input id="widthColumnInput" name="widthColumnInput" matInput type="number"
                placeholder="{{ 'COLUMN_WIDTH' | oTranslate }}" required [(ngModel)]="reportColumn.columnStyle.width"
                #widthColumnInput="ngModel" [ngModelOptions]="{standalone: true}">

@@ -73,7 +73,7 @@ export class ApplyConfigurationDialogComponent implements OnInit, OnDestroy {
   }
 
   remove(): void {
-    this.dialogService
+    void this.dialogService
       .confirm("CONFIRM", "TABLE.DIALOG.CONFIRM_REMOVE_CONFIGURATION")
       .then((result) => {
         if (result) {

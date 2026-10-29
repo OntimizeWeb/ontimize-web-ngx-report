@@ -256,7 +256,7 @@ export class ReportOnDemandComponent implements OnInit {
           oCol.type !== "image" &&
           oCol.type !== "action" &&
           oCol.visible &&
-          columnsArray.some((column) => column === oCol.attr),
+          columnsArray.includes(oCol.attr),
       )
       .map((x: OColumn) => {
         return x.attr;
@@ -271,7 +271,7 @@ export class ReportOnDemandComponent implements OnInit {
           oCol.type !== "image" &&
           oCol.type !== "action" &&
           oCol.visible &&
-          columnsArray.some((column) => column === oCol.attr),
+          columnsArray.includes(oCol.attr),
       )
       .map((x: OColumn) => {
         return { id: x.attr, name: x.title };
@@ -354,9 +354,7 @@ export class ReportOnDemandComponent implements OnInit {
       (column) =>
         !this.columnsData.some(
           (columnData) =>
-            columnData.columnStyle &&
-            columnData.columnStyle.renderer &&
-            columnData.columnStyle.renderer.type === "service" &&
+            columnData.columnStyle?.renderer?.type === "service" &&
             columnData.id === column.columnName,
         ),
     );
@@ -375,9 +373,7 @@ export class ReportOnDemandComponent implements OnInit {
     this.currentPreference.groups = Object.values(
       this.currentPreference.groups,
     ).filter((column) =>
-      this.initialColumnsToGroupData.some(
-        (columnData) => columnData === column,
-      ),
+      this.initialColumnsToGroupData.includes(column),
     );
     this.currentPreference.functions = this.currentPreference.functions.filter(
       (column) =>
@@ -442,8 +438,8 @@ export class ReportOnDemandComponent implements OnInit {
       return this.getSortIndex(indexA, indexB);
     });
     this.columnsToGroupData.sort((a: string, b: string) => {
-      let indexA = this.currentPreference.groups.findIndex((x) => x === a);
-      let indexB = this.currentPreference.groups.findIndex((x) => x === b);
+      let indexA = this.currentPreference.groups.indexOf(a);
+      let indexB = this.currentPreference.groups.indexOf(b);
       return this.getSortIndex(indexA, indexB);
     });
   }
@@ -461,14 +457,11 @@ export class ReportOnDemandComponent implements OnInit {
 
   showColumnStyleDialog(event: Event, id: string): void {
     event.stopPropagation();
-    const columnData: OReportColumn = Object.assign(
-      {},
-      this.currentPreference.columns.find((x: OReportColumn) => x.id === id),
-    );
+    const columnData = this.currentPreference.columns.find((x: OReportColumn) => x.id === id);
     if (Util.isDefined(columnData)) {
       this.dialog
         .open(StyleDialogComponent, {
-          data: columnData,
+          data: { ...columnData },
           panelClass: ["o-dialog-class", "o-table-dialog"],
         })
         .afterClosed()
@@ -596,8 +589,8 @@ export class ReportOnDemandComponent implements OnInit {
 
   updateColumnToGroupSort() {
     this.currentPreference.groups.sort((a: string, b: string) => {
-      let indexA = this.columnsToGroupData.findIndex((x) => x === a);
-      let indexB = this.columnsToGroupData.findIndex((x) => x === b);
+      let indexA = this.columnsToGroupData.indexOf(a);
+      let indexB = this.columnsToGroupData.indexOf(b);
       return indexA - indexB;
     });
   }
@@ -616,18 +609,18 @@ export class ReportOnDemandComponent implements OnInit {
         },
       })
       .afterClosed()
-      .subscribe(
-        (data: OPreference) => {
+      .subscribe({
+        next: (data: OPreference) => {
           if (Util.isDefined(data) && data) {
             this.applyConfiguration(data);
             this.appliedConfiguration = true;
             this.checkEnabledReport();
           }
         },
-        (_error) => {
+        error: (_error) => {
           this.appliedConfiguration = false;
         },
-      );
+      });
   }
 
   openSavePreferences(): void {
@@ -681,22 +674,22 @@ export class ReportOnDemandComponent implements OnInit {
           this.showConfirmOperatinInSnackBar(res);
         });
     } else {
-      this.preferenceService.saveAsPreferences(preference).subscribe(
-        (res) => {
+      this.preferenceService.saveAsPreferences(preference).subscribe({
+        next: (res) => {
           if (res && res.code === 0) {
             this.showConfirmOperatinInSnackBar(res);
           }
         },
-        (error) => {
-          this.dialogService.alert("ERROR", error);
+        error: (error) => {
+          void this.dialogService.alert("ERROR", error);
         },
-      );
+      });
     }
   }
 
   private showConfirmOperatinInSnackBar(res: any) {
     if (res && res.code === 0) {
-      this.snackBarService.open("MESSAGES.SAVED", { icon: "check_circle" });
+      void this.snackBarService.open("MESSAGES.SAVED", { icon: "check_circle" });
     }
   }
 
@@ -893,7 +886,7 @@ export class ReportOnDemandComponent implements OnInit {
           newRenderer.grouping = columnRenderer.grouping;
           newRenderer.thousandSeparator = columnRenderer.thousandSeparator;
           break;
-        case "service":
+        case "service": {
           newRenderer.type = type;
           newRenderer.entity = columnRenderer.entity;
           newRenderer.service = columnRenderer.service;
@@ -911,6 +904,7 @@ export class ReportOnDemandComponent implements OnInit {
             newRenderer.path = serviceConfiguration.path;
           }
           break;
+        }
       }
     }
     return newRenderer;

@@ -66,7 +66,7 @@ export class OReportNewComponent {
 
   onError() {
     if (this.dialogService) {
-      this.dialogService.error("ERROR", "SERVER_ERROR_MESSAGE");
+      void this.dialogService.error("ERROR", "SERVER_ERROR_MESSAGE");
       this.loading = false;
     }
   }
@@ -81,7 +81,7 @@ export class OReportNewComponent {
     });
 
     if (!this.form.formGroup.valid) {
-      this.dialogService.alert("ERROR", "MESSAGES.FORM_VALIDATION_ERROR");
+      void this.dialogService.alert("ERROR", "MESSAGES.FORM_VALIDATION_ERROR");
       return;
     }
     this.loading = true;
