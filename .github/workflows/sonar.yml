@@ -10,9 +10,9 @@ env:
 on:
   push:
     branches:
-      - main.15.x
-      - 15.x.x
-      - hotfix/15.*
+      - main.18.x
+      - 18.x.x
+      - hotfix/18.*
   pull_request:
     types: [opened, synchronize, reopened, labeled]
 jobs:
