@@ -1,3 +1,7 @@
+## 18.0.0-next.2
+### Bug Fixes
+* **Report on-demand**: Fixed the `Clear` and `Preview` buttons being stacked in the side panel, because the default Material 3 paddings did not leave room for both in a single row.
+
 ## 18.0.0-next.1 (2026-10-29)
 
 ### Features
