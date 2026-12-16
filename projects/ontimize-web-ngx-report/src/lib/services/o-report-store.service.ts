@@ -1,5 +1,5 @@
 import { HttpEventType, HttpHeaders, HttpRequest } from '@angular/common/http';
-import { Injectable, Injector } from '@angular/core';
+import { Injectable, InjectionToken, Injector } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogService, Observable, Util } from 'ontimize-web-ngx';
 import { share } from 'rxjs/operators';
@@ -10,6 +10,11 @@ import { OReportStoreParam, OReportStoreParamValue } from '../types/report-store
 import { Utils } from '../util/utils';
 import { OReportService } from './o-report.service';
 import { OReportMappingUtils } from '../util/report-mapping-utils';
+
+/**
+ * Injection token that can be used to replace the report store service `OReportStoreService` or `JSONAPIReportStoreService`.
+ */
+export const O_REPORT_STORE_SERVICE = new InjectionToken('Report store service');
 
 @Injectable()
 export class OReportStoreService extends OReportService {

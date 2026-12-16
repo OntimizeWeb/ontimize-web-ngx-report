@@ -1,10 +1,14 @@
-import { Injectable, Injector } from '@angular/core';
+import { Injectable, InjectionToken, Injector } from '@angular/core';
 import { Observable, OErrorDialogManager, OntimizeEEService } from 'ontimize-web-ngx';
 
 import { OReportParam } from '../types/report-param.type';
 import { OReportResponseAdapter } from './o-report-response.adapter';
 import { OReportRequestArgumentsAdapter } from './o-report-request-argument.adapter';
 
+/**
+ * Injection token that can be used to replace the report on demand service `OReportService` or `JSONAPIReportService`.
+ */
+export const O_REPORT_ON_DEMAND_SERVICE = new InjectionToken('Report on demand service');
 
 @Injectable()
 export class OReportService extends OntimizeEEService {
