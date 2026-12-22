@@ -42,8 +42,10 @@
       }
 
       .mat-mdc-dialog-actions {
+        // The default Material 3 paddings do not leave room for both buttons in a single row
+        --mat-outlined-button-horizontal-padding: 12px;
         min-height: auto;
-        padding-top: 0;
+        padding: 0 0 8px;
 
         button.o-report-on-demand-clear-button {
           min-width: 80px;
