@@ -1,6 +1,31 @@
-## 18.0.0-next.2
+## 18.0.0 (2026-12-23)
+> [!NOTE]
+> First stable release for **Angular 18**. This entry summarizes the changes since version `15.1.0`; the detail of each pre-release is kept below, from `18.0.0-next.0` to `18.0.0-next.1`.
+
+> [!IMPORTANT]
+> This version requires `ontimize-web-ngx` `18.0.0` or higher and contains breaking changes. Read the migration guide of the framework before updating from version 15:
+> 👉 [MIGRATION_GUIDE.md](https://github.com/OntimizeWeb/ontimize-web-ngx/blob/18.x.x/MIGRATION_GUIDE.md)
+
+### Features
+* **Angular 18**: Migration to Angular 18.2, Angular Material 18.2 and TypeScript 5.5 ([#272](https://github.com/OntimizeWeb/ontimize-web-ngx-report/pull/272), [#273](https://github.com/OntimizeWeb/ontimize-web-ngx-report/pull/273), [#274](https://github.com/OntimizeWeb/ontimize-web-ngx-report/pull/274))
+* **standalone**: All the report components are now standalone. `OReportModule` is still the entry point of the library: it registers the report services (`OREPORT_PROVIDERS`) and loads the translations.
+* **Report on-demand**: New `O_REPORT_ON_DEMAND_SERVICE` injection token to replace the service used to generate the reports on demand (`OReportService` or `JSONAPIReportService`).
+* **Report store**: New `O_REPORT_STORE_SERVICE` injection token to replace the report store service (`OReportStoreService` or `JSONAPIReportStoreService`).
+* **services**: `JSONAPIReportService` and `JSONAPIReportStoreService` are exported from the public API, so they can be extended.
+* **icons**: `report-on-demand` and `o-report-viewer` use Material icons instead of the Ontimize icons.
+* **layout**: The templates no longer use `@angular/flex-layout`. They use the `o-flex-*` CSS classes of `ontimize-web-ngx`.
+
 ### Bug Fixes
-* **Report on-demand**: Fixed the `Clear` and `Preview` buttons being stacked in the side panel, because the default Material 3 paddings did not leave room for both in a single row.
+* Fixes for applications already using `18.0.0-next.1`:
+  * **Report on-demand**: The `Clear` and `Preview` buttons of the side panel are shown in a single row again. The default Material 3 paddings did not leave room for both.
+  * **Report on-demand**: The column width field of the style dialog has a label.
+
+### Breaking Changes
+* **dependencies**:
+  * Angular 18.2, Node.js 20 or higher and `ontimize-web-ngx` 18.0.0 or higher are required.
+  * `ngx-extended-pdf-viewer` has been updated from 18.0.0-beta.0 to 21 and `ngx-skeleton-loader` from 7 to 9. If your application uses them directly, update them to the same versions.
+
+---
 
 ## 18.0.0-next.1 (2026-10-29)
 
